@@ -1,0 +1,8 @@
+# Only the API, the Flask app and the website are deployed.
+/*
+!/api
+!/app
+!/public
+!/requirements.txt
+!/vercel.json
+!/.python-version
