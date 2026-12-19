@@ -45,6 +45,8 @@ data/                     GeoJSON and CSV layers loaded into the database
 data/raw/                 Source crash list, black spots, PBS totals, data review
 scripts/                  Fetch OSM, build layers, place crashes, load the database
 public/                   The website
+public/presentation/      The project presentation (PowerPoint)
+docs/                     The project report (Word and PDF)
 ```
 
 ## Run it locally

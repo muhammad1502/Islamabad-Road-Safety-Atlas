@@ -621,7 +621,7 @@ pre.sql .fn { color: var(--blush); font-weight: 600; }
 .maplibregl-ctrl-group button + button { border-top: 1px solid var(--divider) !important; }
 :root[data-theme='dark'] .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 .maplibregl-ctrl-scale { background: var(--glass) !important; border-color: var(--text-2) !important; color: var(--text) !important; }
-.maplibregl-ctrl-attrib { background: var(--glass) !important; color: var(--text-2); font-size: 11px; }
+.maplibregl-ctrl-attrib { background: var(--glass) !important; color: var(--text-2) !important; font-size: 11px; }
 .maplibregl-ctrl-attrib a { color: var(--text-2) !important; }
 :root[data-theme='dark'] .maplibregl-ctrl-attrib-button { filter: invert(1); }
 .maplibregl-popup-content {
@@ -967,7 +967,8 @@ code, pre, kbd, .table-name, .method, .tool-sql { font-feature-settings: 'zero' 
 .legend details[open] summary { margin-bottom: 8px; }
 .legend { padding: 8px 12px; }
 @media (max-width: 834px) {
-  .map-status { top: auto; bottom: 64px; }
+  .map-status { top: auto; bottom: 108px; }
+  .legend { bottom: 52px; }
 }
 .brand { white-space: nowrap; }
 @media (max-width: 419px) {
