@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Islamabad Road Safety Atlas | Web GIS</title>
+  <meta name="description" content="A Web GIS of road crashes, high-risk road sections and traffic safety infrastructure in Islamabad Capital Territory, stored in PostgreSQL with PostGIS and served by a Flask REST API to a MapLibre map.">
+  <meta name="author" content="Muhammad Abdullah">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfaf9">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Islamabad Road Safety Atlas">
+  <meta property="og:description" content="Crash hotspots, high-risk road sections and traffic safety infrastructure across Islamabad Capital Territory.">
+  <meta property="og:url" content="https://islamabad-road-safety-atlas.vercel.app/">
+  <meta property="og:image" content="https://islamabad-road-safety-atlas.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Islamabad Road Safety Atlas: crash hotspots on a dark map of the capital territory">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://islamabad-road-safety-atlas.vercel.app/">
+  <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/theme-init.js"></script>
+  <script src="/vendor/maplibre/maplibre-gl-csp.js" defer></script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="globalnav" id="globalnav">
+    <div class="globalnav-inner">
+      <a class="brand" href="#top" id="brand-link">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><span class="brand-long">Islamabad </span>Road Safety Atlas</span>
+      </a>
+      <nav aria-label="Sections">
+        <div class="nav-links" id="nav-links">
+          <a href="#map">Map</a>
+          <a href="#hotspots">Risky roads</a>
+          <a href="#analysis">Analysis</a>
+          <a href="#data">Data</a>
+          <a href="#api">API</a>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-icon-button palette-hint" type="button" id="palette-open" aria-label="Ctrl K, search and quick actions" aria-keyshortcuts="Control+K Meta+K">
+          <kbd data-shortcut>Ctrl K</kbd>
+        </button>
+        <a class="nav-icon-button" href="/presentation/Islamabad-Road-Safety-Atlas.pptx" download aria-label="Download the presentation (PowerPoint)" data-icon="presentation"></a>
+        <button class="nav-icon-button" type="button" id="theme-toggle" aria-label="Switch to dark mode" data-icon="moon"></button>
+        <button class="nav-icon-button menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-icon="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="viewport-content">
+        <p class="eyebrow">Islamabad Capital Territory</p>
+        <h1 class="hero-headline" id="hero-title">Road safety in Islamabad</h1>
+        <p class="hero-subhead">Reported crashes, high-risk road sections and traffic safety infrastructure in one spatial database, with the analysis on a live map.</p>
+        <div class="button-group">
+          <a class="button" href="#map" data-icon-lead="map">Open the map</a>
+          <a class="button button-secondary" href="#api" data-icon-lead="code">Read the API</a>
+        </div>
+        <dl class="facts" aria-label="Database summary">
+          <div class="fact"><dt>Reported crashes mapped</dt><dd data-stat="crashes">63</dd></div>
+          <div class="fact"><dt>Deaths in those crashes</dt><dd data-stat="fatalities">119</dd></div>
+          <div class="fact"><dt>Road segments analysed</dt><dd data-stat="segments">7,845</dd></div>
+          <div class="fact"><dt>Safety features mapped</dt><dd data-stat="infrastructure">740</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section explorer-section" id="map" aria-labelledby="map-title">
+      <div class="viewport-content section-head">
+        <h2 class="section-headline" id="map-title">Map</h2>
+        <p class="section-intro">Every layer is read from PostGIS through the API. Filter the crashes, switch layers on and off, and run the spatial queries from the Tools tab.</p>
+      </div>
+      <div class="explorer-wrap">
+        <div class="explorer" id="explorer">
+          <aside class="panel" aria-label="Map controls">
+            <div class="panel-head">
+              <p class="panel-title" id="panel-title">Crashes on the map</p>
+              <p class="panel-sub" id="panel-sub" aria-live="polite">Loading from the database</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Panel">
+              <button type="button" role="tab" id="tab-layers" aria-controls="view-layers" aria-selected="true" data-tab="layers">Layers</button>
+              <button type="button" role="tab" id="tab-filters" aria-controls="view-filters" aria-selected="false" tabindex="-1" data-tab="filters">Filters</button>
+              <button type="button" role="tab" id="tab-tools" aria-controls="view-tools" aria-selected="false" tabindex="-1" data-tab="tools">Tools</button>
+            </div>
+
+            <div class="panel-body" role="tabpanel" id="view-layers" aria-labelledby="tab-layers" tabindex="0">
+              <div class="group" id="layer-list"></div>
+            </div>
+
+            <div class="panel-body" role="tabpanel" id="view-filters" aria-labelledby="tab-filters" tabindex="0" hidden>
+              <div class="group">
+                <p class="group-label" id="severity-label">Severity</p>
+                <div class="chips" role="group" aria-labelledby="severity-label" id="severity-chips"></div>
+              </div>
+              <div class="group">
+                <div class="field-row">
+                  <div class="field"><label for="f-from">From</label><select class="select" id="f-from"></select></div>
+                  <div class="field"><label for="f-to">To</label><select class="select" id="f-to"></select></div>
+                </div>
+                <div class="field"><label for="f-road">Road</label><select class="select" id="f-road"><option value="">Any road</option></select></div>
+                <div class="field"><label for="f-collision">Type of crash</label><select class="select" id="f-collision"><option value="">Any type</option></select></div>
+                <div class="field"><label for="f-zone">CDA zone</label><select class="select" id="f-zone"><option value="">Whole territory</option></select></div>
+                <div class="field"><label for="f-q">Words in the report</label><input class="input" id="f-q" type="search" placeholder="For example, Faizabad" autocomplete="off"></div>
+              </div>
+              <div class="group">
+                <label class="toggle-row"><span class="label">Only crashes in the map view</span><input class="switch" type="checkbox" id="f-bbox"></label>
+                <button class="text-button" type="button" id="f-reset" data-icon-lead="reset">Hold to clear filters</button>
+              </div>
+            </div>
+
+            <div class="panel-body" role="tabpanel" id="view-tools" aria-labelledby="tab-tools" tabindex="0" hidden>
+              <div class="tool-list" id="tool-list"></div>
+              <div id="tool-options"></div>
+            </div>
+
+            <div class="panel-body" id="view-result" hidden tabindex="-1" aria-live="polite"></div>
+          </aside>
+
+          <div class="map-stage">
+            <div id="map-canvas" role="region" aria-label="Map of Islamabad Capital Territory"></div>
+            <div class="map-float map-search">
+              <div class="search-box">
+                <span data-icon="search"></span>
+                <label class="visually-hidden" for="map-search-input">Search roads, places and crashes</label>
+                <input id="map-search-input" type="search" placeholder="Search roads, places and crashes" autocomplete="off"
+                       role="combobox" aria-expanded="false" aria-controls="map-search-results" aria-autocomplete="list">
+              </div>
+              <div class="search-results" id="map-search-results" role="listbox" aria-label="Search results" hidden></div>
+            </div>
+            <div class="map-float basemap-switch" role="group" aria-label="Basemap">
+              <button type="button" aria-pressed="true" data-basemap="streets" data-icon-lead="map">Streets</button>
+              <button type="button" aria-pressed="false" data-basemap="satellite" data-icon-lead="satellite">Satellite</button>
+            </div>
+            <div class="map-float map-status" id="map-status" role="status" hidden></div>
+            <div class="map-float legend" id="legend" aria-label="Legend"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="hotspots" aria-labelledby="hotspots-title">
+      <div class="viewport-content">
+        <div class="section-head">
+          <h2 class="section-headline" id="hotspots-title">Highest-risk road sections</h2>
+          <p class="section-intro">Roads are cut into pieces of about 250 m. Each crash counts towards the nearest piece, weighted by severity: a fatal crash scores 10, an injury crash 3 and any other 1.</p>
+        </div>
+        <ol class="ranking" id="ranking" aria-live="polite">
+          <li class="rank-row"><span class="rank-num">1</span><div><p class="rank-name">Loading the ranking</p><p class="rank-meta">Read from the segment_risk view</p></div></li>
+        </ol>
+        <div class="card-grid stack-gap">
+          <article class="card" data-settle>
+            <p class="card-eyebrow">Hotspot test</p>
+            <h3 class="card-title">Getis-Ord Gi* on a hexagon grid</h3>
+            <p class="card-text">The territory is covered with hexagons 750 m a side. Gi* compares each hexagon and its six neighbours with the whole territory and marks clusters that are unlikely to be chance.</p>
+            <div class="button-group"><button class="button" type="button" data-details="gistar" data-icon-lead="info">Learn more</button></div>
+          </article>
+          <article class="card" data-settle>
+            <p class="card-eyebrow">Named black spots</p>
+            <h3 class="card-title">Places officials and reporters have flagged</h3>
+            <p class="card-text">Black spots named by Islamabad Traffic Police, the CDA or the press sit on the map as their own layer, so they can be compared with the computed risk.</p>
+            <div class="button-group"><button class="button" type="button" data-show-layer="blackspots" data-icon-lead="alert">Show on map</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="analysis" aria-labelledby="analysis-title">
+      <div class="viewport-content">
+        <div class="section-head">
+          <h2 class="section-headline" id="analysis-title">Analysis</h2>
+          <p class="section-intro">The charts follow the filters on the map, so a road or zone chosen there is broken down here.</p>
+          <p class="filter-note" id="chart-filter-note" aria-live="polite"></p>
+        </div>
+        <div class="chart-grid" id="charts">
+          <article class="card chart-card wide" data-settle>
+            <h3 class="card-title">Crashes by year</h3>
+            <p class="chart-sub">Stacked by severity</p>
+            <div class="chart" id="chart-year"></div>
+          </article>
+          <article class="card chart-card" data-settle>
+            <h3 class="card-title">Most reported roads</h3>
+            <p class="chart-sub">Number of crashes</p>
+            <div class="chart" id="chart-road"></div>
+          </article>
+          <article class="card chart-card" data-settle>
+            <h3 class="card-title">Type of crash</h3>
+            <p class="chart-sub">As described in the report</p>
+            <div class="chart" id="chart-collision"></div>
+          </article>
+          <article class="card chart-card" data-settle>
+            <h3 class="card-title">Vehicles involved</h3>
+            <p class="chart-sub">A crash can involve more than one</p>
+            <div class="chart" id="chart-vehicle"></div>
+          </article>
+          <article class="card chart-card" data-settle>
+            <h3 class="card-title">Crashes by CDA zone</h3>
+            <p class="chart-sub">Counted with ST_Intersects</p>
+            <div class="chart" id="chart-zone"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="data" aria-labelledby="data-title">
+      <div class="viewport-content">
+        <div class="section-head">
+          <h2 class="section-headline" id="data-title">Data and method</h2>
+          <p class="section-intro">Ten tables and two analysis views in PostgreSQL with PostGIS. Counts below are read from the live database.</p>
+        </div>
+        <div class="table-list" id="table-list" data-settle></div>
+        <div class="card-grid stack-gap">
+          <article class="card" data-settle>
+            <p class="card-eyebrow">Sources</p>
+            <h3 class="card-title">Where the data comes from</h3>
+            <p class="card-text">Crash records are compiled from named news reports, each with its link. Roads, signals, crossings and hospitals come from OpenStreetMap.</p>
+            <div class="button-group"><button class="button" type="button" data-details="sources" data-icon-lead="book">Read more</button></div>
+          </article>
+          <article class="card" data-settle>
+            <p class="card-eyebrow">Limits</p>
+            <h3 class="card-title">What the map can and cannot say</h3>
+            <p class="card-text">There is no open, point-level crash register for Islamabad. Reported crashes are a sample that leans towards serious and newsworthy ones.</p>
+            <div class="button-group"><button class="button" type="button" data-details="limits" data-icon-lead="info">Read more</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="api" aria-labelledby="api-title">
+      <div class="viewport-content">
+        <div class="section-head">
+          <h2 class="section-headline" id="api-title">REST API</h2>
+          <p class="section-intro">Flask with GeoAlchemy2. Map layers come back as GeoJSON; every value from the browser is passed to PostGIS as a bound parameter.</p>
+        </div>
+        <ul class="table-list" id="endpoint-list" data-settle></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="viewport-content">
+      <div class="footer-grid">
+        <div>
+          <h2>Islamabad Road Safety Atlas</h2>
+          <p>Web GIS Application final project by Muhammad Abdullah (FA23-BRG-040), Department of Remote Sensing and GIS, COMSATS University Islamabad.</p>
+          <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors<span class="visually-hidden">, opens in a new tab</span></a>. Basemap by <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap<span class="visually-hidden">, opens in a new tab</span></a>. Imagery by Esri.</p>
+        </div>
+        <div>
+          <h2>Sections</h2>
+          <ul>
+            <li><a href="#map">Map</a></li>
+            <li><a href="#hotspots">Risky roads</a></li>
+            <li><a href="#analysis">Analysis</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#api">API</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>More</h2>
+          <ul>
+            <li><a href="/presentation/Islamabad-Road-Safety-Atlas.pptx" download>Presentation (PowerPoint)</a></li>
+            <li><a href="https://github.com/muhammad1502/Islamabad-Road-Safety-Atlas" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden">, opens in a new tab</span></a></li>
+            <li><a href="/api/health" target="_blank" rel="noopener noreferrer">API status<span class="visually-hidden">, opens in a new tab</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">Crash locations are approximate and placed from the wording of each report. Not for navigation or emergency use.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" id="back-to-top" aria-label="Back to top" tabindex="-1">
+    <svg class="ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <span data-icon="arrow-up"></span>
+  </button>
+
+  <dialog class="modal" id="details-modal" aria-labelledby="modal-title">
+    <button class="icon-button modal-close" type="button" id="modal-close" aria-label="Close" data-icon="close"></button>
+    <div class="modal-inner" id="modal-body"></div>
+  </dialog>
+
+  <dialog class="palette" id="palette" aria-label="Search and quick actions">
+    <div class="palette-input">
+      <span data-icon="search"></span>
+      <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Jump to a section, a road or a place" autocomplete="off" aria-label="Search">
+    </div>
+    <div class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

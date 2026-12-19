@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.vercel
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db
