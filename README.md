@@ -47,6 +47,7 @@ scripts/                  Fetch OSM, build layers, place crashes, load the datab
 public/                   The website
 public/presentation/      The project presentation (PowerPoint)
 docs/                     The project report (Word and PDF)
+docs/database/            Every table exported to Excel (one sheet each) and CSV
 ```
 
 ## Run it locally
@@ -73,6 +74,12 @@ python scripts/fetch_osm.py raw_osm
 python scripts/build_osm.py raw_osm
 python scripts/prepare_crashes.py
 python scripts/load_db.py
+```
+
+To refresh the Excel and CSV export in docs/database (needs `pip install openpyxl`):
+
+```bash
+python scripts/export_tables.py
 ```
 
 ## API

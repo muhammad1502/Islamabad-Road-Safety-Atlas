@@ -1,0 +1,121 @@
+﻿id,osm_id,osm_type,name,kind,emergency,longitude,latitude
+1,240218764,node,Ali Medical Centre,Hospital,False,73.041764,33.710474
+2,253018400,node,Poly Clinic Hospital,Hospital,False,73.082805,33.721101
+3,254665431,node,Kohsar Police Station,Police,False,73.060334,33.722068
+4,255913888,node,Rescue 15,Police,False,73.059737,33.699499
+5,271790194,node,Margalla Police Station,Police,False,73.040364,33.709275
+6,297647905,node,Islamabad Fire Department,Fire station,False,73.073139,33.699597
+7,297648462,node,Islamabad International َDental Hospital and College,Hospital,False,73.079439,33.705438
+8,312719028,node,PAF Hospital,Hospital,True,73.017044,33.715618
+9,1548376187,node,Koral Police Station,Police,False,73.131516,33.605593
+10,1668718996,node,Shakeela Shabir Hospital,Hospital,True,73.175398,33.645415
+11,1668719004,node,Begam Jan Hospital,Hospital,True,73.174453,33.645369
+12,1707177004,node,International Islamic Medical Centre,Hospital,True,73.078075,33.707021
+13,2147104935,node,Bilquis Memorial Hospital,Hospital,True,73.030179,33.692479
+14,2381268153,node,CBR Polie Station,Police,False,73.146175,33.558940
+15,2604141784,node,Al Nafees Hospital & ISRA University,Hospital,True,73.205139,33.655084
+16,2656259979,node,NESCOM Hospital,Hospital,True,73.017412,33.649037
+17,2685020450,node,Baba Yasin orthopedic,Hospital,False,72.888010,33.641064
+18,4157178391,node,police station,Police,False,73.025430,33.637691
+19,4515618489,node,moterway driving licencing,Police,False,73.059622,33.684734
+20,4533827300,node,Dua Family Hospital,Hospital,False,73.137535,33.566509
+21,4568574590,node,Police checkpoint,Police,False,73.061045,33.651000
+22,4581586890,node,Ali hospital,Hospital,False,73.058007,33.657530
+23,4585274790,node,I-9/4 Police Station,Police,False,73.063810,33.660830
+24,4607797790,node,police station mandi,Police,False,73.032686,33.638379
+25,4715980289,node,PAEC General Hospital,Hospital,True,73.015869,33.652225
+26,4880197909,node,Maryam Hospital and Diagnostic Center,Hospital,False,72.998151,33.667721
+27,4887841042,node,Fire Brigade,Fire station,False,73.016817,33.672938
+28,4889677808,node,Al Ain International Specialist Eye Hospital,Hospital,False,73.020807,33.686303
+29,4889677811,node,K R L General Hospital,Hospital,False,73.031829,33.677644
+30,4889712223,node,Post Office,Police,False,73.038457,33.685099
+31,4899052823,node,National Institute for Handicapped,Hospital,False,73.041279,33.696041
+32,4899052824,node,National Institute of Rehabilitation Medicine,Hospital,False,73.041906,33.696326
+33,4943934765,node,Federal Government Dispensary(FGD)- P Block,Hospital,False,73.093706,33.735087
+34,4945722976,node,Secretariat Police Station,Police,False,73.106751,33.727255
+35,4954380782,node,Islamabad Private Hospital,Hospital,False,73.088283,33.726387
+36,4954775564,node,Kulsum International Hospital,Hospital,False,73.072752,33.718091
+37,4958569728,node,Life Care international Hospital,Hospital,False,73.015310,33.676802
+38,4961843228,node,IHS - Hospital for Children,Hospital,False,73.005654,33.686250
+39,4963837814,node,Traffic Police Office,Police,False,73.032111,33.706308
+40,4963936784,node,OGDCL Medical Centre,Hospital,False,73.037598,33.712958
+41,4963977785,node,Chohan Eye Hospital,Hospital,False,73.050378,33.709071
+42,4964168702,node,PNS Hafeez - Naval Hospital,Hospital,False,73.034346,33.719892
+43,4964226920,node,MEDICSi,Hospital,False,73.063559,33.714455
+44,4966256881,node,Beewell Hospital,Hospital,False,73.058265,33.710028
+45,4975593621,node,Rescue 1122 Bahria Station,Fire station,False,73.115097,33.540896
+46,5091739723,node,Amanat Eye hospital,Hospital,False,73.063908,33.722171
+47,5152915622,node,Riphah International Dental Hospital University,Hospital,False,72.958421,33.652430
+48,5165252847,node,Reliance Hospital,Hospital,False,73.125628,33.550308
+49,5251807396,node,KKT Orthopedic Spine Center,Hospital,False,72.972623,33.624539
+50,5595279927,node,Islamabad Diagnostics Center,Hospital,False,72.997198,33.668570
+51,6178526685,node,Abid Hospital,Hospital,False,73.075516,33.719107
+52,6186225788,node,Clinics and Diagnostics Hospital,Hospital,False,72.963734,33.645756
+53,6199004686,node,Ali Hospital,Hospital,False,73.033392,33.679457
+54,6208206588,node,Latif Health Centre,Hospital,False,73.015694,33.676462
+55,6219159985,node,Capital Institute of Health Sciences (CIHS),Hospital,False,73.004025,33.673174
+56,6265094288,node,Noori Hospital Islamabad,Hospital,False,73.052962,33.699069
+57,6338023588,node,ANF Regional Directorate North,Police,False,73.153483,33.542382
+58,6338029385,node,NPA,Police,False,73.001564,33.649765
+59,6432256681,node,Clinic and Dignostic Centre,Hospital,True,72.963873,33.645671
+60,6432414579,node,Anwer Capital Hospital,Hospital,False,72.964119,33.645296
+61,6521223343,node,Surgical Centre Islamabad,Hospital,False,73.033315,33.714944
+62,6658591445,node,Zayneb Hospital,Hospital,False,73.155323,33.541893
+63,6658591446,node,Aziz Hospital,Hospital,False,73.149584,33.541450
+64,7417878942,node,HBS General Hospital,Hospital,True,73.172651,33.644800
+65,8841662156,node,Max Health Hospital,Hospital,False,73.049199,33.697683
+66,9501618144,node,شفاء ہیلتھ کئیر ہسپتال,Hospital,False,72.944307,33.691780
+67,11068308487,node,Testing Hospital Ismail,Hospital,True,73.056917,33.704091
+68,11185339209,node,Islamabad Specialists Clinic F-8 Markaz,Hospital,False,73.041779,33.711174
+69,11217189672,node,Advanced International Hospital G-8 Markaz,Hospital,False,73.050289,33.696385
+70,11268713199,node,"PAF Hospital, Unit 2 Parking",Hospital,False,73.014859,33.707599
+71,11655758860,node,AT Skin & Aesthetic Clinic,Hospital,True,73.091647,33.521453
+72,11835524869,node,Hakim KAZMI,Hospital,False,73.147003,33.578359
+73,12143774524,node,Alam Hospital,Hospital,False,73.118917,33.630043
+74,12215025180,node,new gujjar khan medical store,Hospital,True,73.195424,33.652013
+75,12229985624,node,IIUI MEDICAL CENTRE,Hospital,False,73.021572,33.662189
+76,12384969502,node,Ghulam mehdi memorial hospital GMMH,Hospital,False,72.861033,33.664388
+77,12754325901,node,Elaaj International Hospital Islamabad,Hospital,False,73.114992,33.630284
+78,12754336401,node,Health International Hospital,Hospital,False,73.113052,33.632785
+79,12844548570,node,noor generar hospital,Hospital,False,73.000412,33.668997
+80,13233399419,node,Standard Care Hospital,Hospital,False,73.125658,33.550452
+81,13383276801,node,Sumbal Police Station,Police,False,72.961311,33.650622
+82,13715619790,node,Bahria Town OPD Complex,Hospital,False,73.108516,33.541763
+83,14427462703,node,fire extinguisher,Fire station,False,73.156330,33.650985
+84,14481656488,node,Maryam Memorial Hospital,Hospital,True,73.124082,33.549451
+85,21746986,way,Shalimar Police Station,Police,False,72.999930,33.693914
+86,22328601,way,Pakistan Institute for Medical Sciences (PIMS),Hospital,True,73.052638,33.702206
+87,22999246,way,Noori Hospital,Hospital,False,73.053552,33.699421
+88,23040333,way,Shifa International Hospital,Hospital,False,73.066795,33.675921
+89,23626682,way,Aabpara Police Station,Police,False,73.084328,33.717649
+90,23635809,way,CDA Hospital,Hospital,False,73.079999,33.716631
+91,154262441,way,Shehzad Town Police Station,Police,False,73.160503,33.648981
+92,158533817,way,Police Station Special Branch,Police,False,73.069206,33.703873
+93,209859224,way,Nust Medical Center,Hospital,False,72.997872,33.644119
+94,235084098,way,Quaid-e-Azam International Hospital,Hospital,True,72.973032,33.625078
+95,254608237,way,Nafees Hospital ISRA University,Hospital,True,73.205396,33.654968
+96,260274365,way,NIH,Hospital,False,73.138653,33.686897
+97,263457301,way,FM Dental Clinic,Hospital,False,73.072737,33.725203
+98,263788118,way,Women Police Station,Police,False,73.069762,33.705157
+99,263829331,way,Rawal Hospital,Hospital,False,73.122310,33.632435
+100,263922691,way,Islamabad Medical Complex,Hospital,False,73.170594,33.644691
+101,266653614,way,Diplomatic Enclave Entry,Police,False,73.111629,33.730294
+102,266653616,way,Diplomatic Enclave Entry,Police,False,73.103546,33.719354
+103,266653617,way,Diplomatic Enclave Exit,Police,False,73.103944,33.719449
+104,286045184,way,Motorway Police North Zone,Police,False,72.938765,33.630736
+105,391947342,way,Well Med Hospital,Hospital,True,72.995949,33.664047
+106,432916133,way,Social Security Hospital,Hospital,False,73.001700,33.620815
+107,460578264,way,Police Station I-9,Police,False,73.063763,33.660776
+108,496314215,way,Police Station Ramna,Police,False,72.996567,33.666853
+109,498929197,way,Isolation Hospital and Infectious Treatment Center (IHITC),Hospital,False,73.149786,33.688581
+110,560495163,way,Golra Hospital,Hospital,False,72.975568,33.689697
+111,780222435,way,SSP Office Islamabad,Police,False,73.015860,33.674058
+112,895018140,way,Sihala Police Academy,Police,False,73.215490,33.551149
+113,980561562,way,Police Station Noon,Police,False,72.928910,33.591389
+114,996254508,way,Shaafi International Hospital,Hospital,False,73.129870,33.566200
+115,1341761334,way,Police Station D-12,Police,False,72.948960,33.702286
+116,1472917062,way,Dr. Akbar Niazi Teaching Hospital,Hospital,False,73.209906,33.755900
+117,1476955088,way,Vetnaria Pets Hospital,Hospital,False,73.155936,33.536943
+118,1503459290,way,NovaCare Hospital,Hospital,False,73.204522,33.526259
+119,1531420543,way,Isolation Hospital and Infectious Treatment Center (IHITC),Hospital,False,73.154589,33.685718
+120,1593441650,way,Medicsi Hospital,Hospital,True,73.124215,33.551536
