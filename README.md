@@ -4,7 +4,7 @@ A Web GIS of road crashes, high-risk road sections and traffic safety infrastruc
 
 **Live site:** https://islamabad-road-safety-atlas.vercel.app
 
-Muhammad Abdullah (FA23-BRG-040), Web GIS Application, COMSATS University Islamabad.
+Web GIS Application final project, COMSATS University Islamabad, by Muhammad Abdullah Hameed (FA23-BRG-040), Aaima Ansar (FA23-BRG-005) and Jarar Haider (FA23-BRG-061).
 
 ## What it does
 
